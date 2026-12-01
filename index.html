@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PASIYA SENSI PRO — Ultimate Free Fire Sensitivity, 120FPS & Thermal Optimizer (iOS & Android)</title>
+  <meta name="description" content="Download PASIYA SENSI PRO for iPhone (.IPA) and Android (.APK). 100% Real Physics Free Fire Sensitivity Calibrator, Kernel RAM Cleaner, 120FPS Booster, Thermal & Bitrate Drop Fixer with Military-Grade AES-256 Security & 0% Ban Risk." />
+  <meta name="theme-color" content="#07070B" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <!-- Google Fonts: Rajdhani + Plus Jakarta Sans + JetBrains Mono + Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Canvas & Glow Orbs -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-orb orb-crimson" aria-hidden="true"></div>
+  <div class="ambient-orb orb-gold" aria-hidden="true"></div>
+  <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="navbar" id="topNavbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <img src="assets/logo.png" alt="PASIYA SENSI Logo" class="brand-img" />
+        <div class="brand-text-wrap">
+          <div class="brand-title-row">
+            <span class="brand-title">PASIYA SENSI</span>
+            <span class="pro-pill">PRO v2.5</span>
+          </div>
+          <span class="brand-sub" data-en="100% Native iOS & Android • Zero-Ban" data-si="100% Native iOS සහ Android • 0% Ban Safe">100% Native iOS & Android • Zero-Ban</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features" data-en="Features" data-si="පහසුකම්">Features</a>
+        <a href="#sensi-lab" data-en="Live Sensi Lab" data-si="Sensi Lab">Live Sensi Lab</a>
+        <a href="#security" data-en="Security" data-si="ආරක්ෂාව">Security</a>
+        <a href="#install-guide" data-en="Install Guide" data-si="Install කරන විදිහ">Install Guide</a>
+        <a href="#faq" data-en="FAQ" data-si="ප්‍රශ්න">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-switch" id="langToggleBtn" type="button" aria-label="Switch Language">
+          <span class="lang-dot"></span>
+          <span id="langToggleLabel">සිංහල</span>
+        </button>
+        <a href="#download" class="btn btn-primary btn-sm" data-en="Download App" data-si="App එක ගන්න">Download App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left Hero Copy -->
+        <div class="hero-copy reveal">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span data-en="OFFICIAL v2.5 RELEASE • ZERO FAKE METRICS • 0% BAN RISK" data-si="OFFICIAL v2.5 • බොරු ගණන් එකක්වත් නෑ • 100% ANTI-BAN SAFE">OFFICIAL v2.5 RELEASE • ZERO FAKE METRICS • 0% BAN RISK</span>
+          </div>
+
+          <h1 class="hero-heading">
+            <span data-en="DOMINATE FREE FIRE WITH" data-si="FREE FIRE වල සුපිරිම">DOMINATE FREE FIRE WITH</span>
+            <span class="gradient-text" data-en="REAL +26% HEADSHOT SENSI & 120FPS" data-si="ONE-TAP HEADSHOT SENSI සහ 120FPS BOOST">REAL +26% HEADSHOT SENSI & 120FPS</span>
+          </h1>
+
+          <p class="hero-description" data-en="Engineered natively in Swift (iOS .IPA) & Kotlin (Android .APK). Live 120Hz/240Hz thumb drag physics calibration, real kernel RAM cleansing, thermal overheat & bitrate drop protection, Singapore low-ping netcode lab, and AES-256 military vault." data-si="Web app එකක් නෙවෙයි — iPhone (.IPA) සහ Android (.APK) දෙකටම 100% Native ව හදපු සුපිරිම Pro Gaming App එක. ඔයාගේ ඇඟිල්ලේ drag speed එක මැනලා Sensitivity +10%–26% වැඩි කරන AI Lab එක, Lag Fix, Phone එක රත් වෙද්දි Bitrate/FPS බහින එක නවත්තන Thermal Engine එක සහ AES-256 Security එක ඇතුළත්!">
+            Engineered natively in Swift (iOS .IPA) & Kotlin (Android .APK). Live 120Hz/240Hz thumb drag physics calibration, real kernel RAM cleansing, thermal overheat & bitrate drop protection, Singapore low-ping netcode lab, and AES-256 military vault.
+          </p>
+
+          <div id="osSmartNotice" class="os-smart-notice"></div>
+
+          <!-- Dual Primary Download Buttons -->
+          <div class="hero-cta-group">
+            <a href="https://github.com/pasalindumethsara5-hash/pasiya-sensi-android-builder/releases/latest/download/PasiyaSensi.apk" class="dl-hero-btn dl-android" id="heroAndroidBtn">
+              <div class="dl-icon">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 0 0 1 18h22a10.81 10.81 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              </div>
+              <div class="dl-meta">
+                <span class="dl-small" data-en="DIRECT NATIVE .APK (11.5 MB)" data-si="DIRECT NATIVE .APK (11.5 MB)">DIRECT NATIVE .APK (11.5 MB)</span>
+                <span class="dl-big" data-en="Download for Android" data-si="Android සඳහා ගන්න (.APK)">Download for Android</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/pasalindumethsara5-hash/pasiya-sensi-ios-builder/releases/latest/download/PasiyaSensi.ipa" class="dl-hero-btn dl-ios" id="heroIosBtn">
+              <div class="dl-icon">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+              </div>
+              <div class="dl-meta">
+                <span class="dl-small" data-en="DIRECT NATIVE .IPA (4.6 MB)" data-si="DIRECT NATIVE .IPA (4.6 MB)">DIRECT NATIVE .IPA (4.6 MB)</span>
+                <span class="dl-big" data-en="Download for iPhone" data-si="iPhone සඳහා ගන්න (.IPA)">Download for iPhone</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Key Telemetry Stats Row -->
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-val">+12–26%</span>
+              <span class="stat-lbl" data-en="Real Headshot Gain" data-si="ඇත්තම Sensi වැඩිවීම">Real Headshot Gain</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-box">
+              <span class="stat-val">240Hz</span>
+              <span class="stat-lbl" data-en="Touch Physics Lab" data-si="Touch AI Calibration">Touch Physics Lab</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-box">
+              <span class="stat-val">AES-256</span>
+              <span class="stat-lbl" data-en="Biometric Vault" data-si="FaceID / Fingerprint">Biometric Vault</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-box">
+              <span class="stat-val text-green">0% BAN</span>
+              <span class="stat-lbl" data-en="100% Official OS APIs" data-si="Garena Safe Shield">100% Official OS APIs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Interactive Phone Showcase -->
+        <div class="hero-phone-wrap reveal">
+          <div class="phone-mockup" id="phoneMockup">
+            <div class="phone-notch"></div>
+
+            <!-- Phone Top App Header -->
+            <div class="mock-header">
+              <div class="mock-brand">
+                <img src="assets/logo.png" alt="PS" />
+                <div>
+                  <strong>PASIYA SENSI <span class="gold-tag">PRO</span></strong>
+                  <small>100% Native • Zero-Ban Shield</small>
+                </div>
+              </div>
+              <span class="mock-live-pill">120 FPS</span>
+            </div>
+
+            <!-- Interactive Screen Views inside Phone -->
+            <div class="mock-screen-body">
+              <!-- Screen 0: BOOSTER -->
+              <div class="mock-pane active" id="mockPane0">
+                <div class="mock-device-bar">
+                  <span>🔥 IPHONE 16 PRO / ANDROID 120HZ</span>
+                  <span class="cyan-txt">240Hz TOUCH</span>
+                </div>
+                <div class="mock-gauges-row">
+                  <div class="mock-mini-card">
+                    <small>SOC TEMP</small>
+                    <strong class="cyan-txt" id="liveMockTemp">35.8°C</strong>
+                    <div class="mini-wave cyan-wave"></div>
+                  </div>
+                  <div class="mock-mini-card center-ring">
+                    <div class="ring-circle">
+                      <span id="liveMockRam">62%</span>
+                      <small>RAM</small>
+                    </div>
+                  </div>
+                  <div class="mock-mini-card">
+                    <small>LIVE FPS</small>
+                    <strong class="gold-txt" id="liveMockFps">120</strong>
+                    <div class="mini-wave gold-wave"></div>
+                  </div>
+                </div>
+                <div class="mock-ping-card">
+                  <div class="mock-ping-head">
+                    <span>🟢 SG PING: <strong id="liveMockPing">26 ms</strong></span>
+                    <span class="green-txt">Bitrate: 99%</span>
+                  </div>
+                  <svg viewBox="0 0 260 44" class="mock-svg-wave">
+                    <defs>
+                      <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#1FF085"/>
+                        <stop offset="100%" stop-color="#14E0F5"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,30 Q25,12 50,24 T100,18 T150,26 T200,14 T260,20" fill="none" stroke="url(#waveGrad)" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <button type="button" class="mock-boost-btn" id="mockBoostTrigger">⚡ BOOST NOW &amp; CLEAN RAM</button>
+                <div class="mock-boost-toast" id="mockBoostToast">✅ +312MB Freed • 5ms Audio • 1.1.1.1 DoH Ready!</div>
+              </div>
+
+              <!-- Screen 1: SENSI PRO -->
+              <div class="mock-pane" id="mockPane1">
+                <div class="mock-device-bar">
+                  <span>🎯 ONE-TAP GOD FORMULA f(x)</span>
+                  <span class="green-txt">+22% GAIN</span>
+                </div>
+                <div class="mock-sensi-grid">
+                  <div class="s-tile"><span>GENERAL</span><strong>194</strong></div>
+                  <div class="s-tile"><span>RED DOT</span><strong>188</strong></div>
+                  <div class="s-tile"><span>2X SCOPE</span><strong>178</strong></div>
+                  <div class="s-tile"><span>4X SCOPE</span><strong>164</strong></div>
+                  <div class="s-tile gold"><span>FIRE BTN</span><strong>47%</strong></div>
+                  <div class="s-tile cyan"><span>PRO DPI</span><strong>446 dp</strong></div>
+                </div>
+                <div class="mock-secret-box">
+                  <strong>⚡ OS Native Touch Multiplier Active</strong>
+                  <small>iOS Gliding 116 • Android Short 0.15s Delay</small>
+                </div>
+              </div>
+
+              <!-- Screen 2: ONE-TAP SIM -->
+              <div class="mock-pane" id="mockPane2">
+                <div class="mock-device-bar">
+                  <span>💀 ONE-TAP HEADSHOT TRAINER</span>
+                  <span class="crimson-txt" id="mockHsScore">HS: 100%</span>
+                </div>
+                <div class="mock-arena-box" id="mockArenaBox">
+                  <div class="arena-pop" id="arenaPopText">💀 495 RED ONE-TAP!</div>
+                  <div class="arena-dummy" id="arenaDummy">
+                    <div class="dummy-head"></div>
+                    <div class="dummy-body"></div>
+                  </div>
+                  <button type="button" class="arena-fire-btn" id="arenaFireBtn" title="Click to Test One-Tap!">
+                    🔥 TAP FLlCK
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone Bottom Switcher Dock -->
+            <div class="mock-dock">
+              <button type="button" class="dock-btn active" data-pane="0">⚡ BOOST</button>
+              <button type="button" class="dock-btn" data-pane="1">🎯 SENSI</button>
+              <button type="button" class="dock-btn" data-pane="2">💀 AIM SIM</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES BENTO SECTION ================= -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-en="ZERO FAKE GIMMICKS • PURE HARDWARE ENGINEERING" data-si="බොරු ANIMATIONS නෑ • 100% ඇත්තම HARDWARE තාක්ෂණය">ZERO FAKE GIMMICKS • PURE HARDWARE ENGINEERING</span>
+          <h2 data-en="Every Module Engineered for Real +10%–26% Performance" data-si="හැම Feature එකකින්ම ඇත්තටම Gameplay එක +10%–26% වැඩි කරනවා">Every Module Engineered for Real +10%–26% Performance</h2>
+          <p data-en="Built directly on Apple Darwin/Mach & Android System APIs so every single button performs genuine, measurable optimization." data-si="Apple Mach Kernel සහ Android Native System APIs මත හදලා තියෙන නිසා හැම button එකකින්ම ඇත්තම වෙනසක් phone එකේ වෙනවා.">
+            Built directly on Apple Darwin/Mach &amp; Android System APIs so every single button performs genuine, measurable optimization.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Feature 1 -->
+          <article class="bento-card bento-wide reveal">
+            <div class="card-icon crimson-bg">🎯</div>
+            <h3 data-en="120Hz / 240Hz Biomechanical Thumb AI Calibrator" data-si="120Hz / 240Hz Live Thumb AI Sensitivity Calibrator">120Hz / 240Hz Biomechanical Thumb AI Calibrator</h3>
+            <p data-en="Swipe upward 3–5 times on our live digitizer pad. PASIYA SENSI measures your exact thumb drag velocity (pt/s & dp/s), vertical drift angle, and screen PPI to compute personalized 0–200 & 0–100 Free Fire sensitivity, Fire Button %, Safe Android Smallest-Width DPI, and iOS Gliding Cursor speed." data-si="App එක ඇතුළේ රතු Fire Button එක උඩට 3–5 පාරක් swipe කළාම ඔයාගේ ඇඟිල්ලේ ඇත්තම speed එක (pt/s හා dp/s), angle එක සහ Phone screen PPI එක මැනලා ඔයාටම ගැලපෙන General, Red Dot, 2x, 4x, Sniper (0–200 / 0–100), Fire Button % සහ Safe DPI එක හරියටම හදලා දෙනවා.">
+              Swipe upward 3–5 times on our live digitizer pad. PASIYA SENSI measures your exact thumb drag velocity (pt/s &amp; dp/s), vertical drift angle, and screen PPI to compute personalized 0–200 &amp; 0–100 Free Fire sensitivity, Fire Button %, Safe Android Smallest-Width DPI, and iOS Gliding Cursor speed.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">0–200 &amp; 0–100 Scales</span>
+              <span class="mini-tag">Safe Android DPI Guard</span>
+              <span class="mini-tag">iOS Gliding Speed</span>
+            </div>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="bento-card reveal">
+            <div class="card-icon gold-bg">❄️</div>
+            <h3 data-en="Thermal Overheat & Bitrate Drop Fixer" data-si="Phone රත්වීම සහ Bitrate Drop Fixer">Thermal Overheat &amp; Bitrate Drop Fixer</h3>
+            <p data-en="Stops FPS & Wi-Fi/5G modem bitrate throttling when your phone heats up! Includes real sensor °C monitoring, 62% OLED Thermal Sweet-Spot lock (-35% panel heat), and 1-Tap Cloudflare 1.1.1.1 Encrypted Gaming DNS (.mobileconfig & Private DNS)." data-si="Phone එක රත් වෙද්දි FPS සහ Network Bitrate බහින එක නවත්තනවා! Real °C sensor monitor එක, OLED රත්වීම 35% අඩු කරන 62% Thermal Brightness lock එක සහ 1.1.1.1 Encrypted Gaming DNS profile එක ඇතුළත්.">
+              Stops FPS &amp; Wi-Fi/5G modem bitrate throttling when your phone heats up! Includes real sensor °C monitoring, 62% OLED Thermal Sweet-Spot lock (-35% panel heat), and 1-Tap Cloudflare 1.1.1.1 Encrypted Gaming DNS (.mobileconfig &amp; Private DNS).
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="bento-card reveal">
+            <div class="card-icon cyan-bg">⚡</div>
+            <h3 data-en="Real Kernel RAM Purge & 120FPS Unlocker" data-si="Real RAM Cleanse සහ 90/120/144Hz FPS">Real Kernel RAM Purge &amp; 120FPS Unlocker</h3>
+            <p data-en="Reclaims stale cached memory via Darwin VM page pressure (iOS) & ActivityManager background process termination (Android), unlocks peak ProMotion/120Hz/144Hz VSync, and pre-warms 5ms ultra-low-latency audio buffers." data-si="Background එකේ RAM කන cached apps සහ memory pages ඇත්තටම clean කරලා කොච්චර MB ගාණක් නිදහස් වුණාද කියලා පෙන්නනවා. 90Hz/120Hz/144Hz display mode සහ 5ms low-latency audio active කරනවා.">
+              Reclaims stale cached memory via Darwin VM page pressure (iOS) &amp; ActivityManager background process termination (Android), unlocks peak ProMotion/120Hz/144Hz VSync, and pre-warms 5ms ultra-low-latency audio buffers.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="bento-card reveal">
+            <div class="card-icon green-bg">📡</div>
+            <h3 data-en="Singapore (SG) Ping, Jitter & Bitrate Lab" data-si="Singapore Ping, Jitter සහ Speed Test">Singapore (SG) Ping, Jitter &amp; Bitrate Lab</h3>
+            <p data-en="Tests real TCP_NODELAY round-trip ping to Free Fire Singapore, Mumbai & Global servers, packet jitter (fake-damage detector), router bufferbloat, and sustained Kbps/Mbps gaming bitrate." data-si="Free Fire Singapore (SG Main) server එකට ඇත්තම Ping එක, Fake Damage වලට බලපාන Jitter එක, සහ sustained gaming Bitrate (Kbps/Mbps) එක live පරීක්ෂා කරනවා.">
+              Tests real TCP_NODELAY round-trip ping to Free Fire Singapore, Mumbai &amp; Global servers, packet jitter (fake-damage detector), router bufferbloat, and sustained Kbps/Mbps gaming bitrate.
+            </p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="bento-card reveal">
+            <div class="card-icon crimson-bg">🎮</div>
+            <h3 data-en="Claw HUD Blueprints & Weapon Recoil Guide" data-si="2/3/4-Finger HUD සහ Weapon Recoil Guide">Claw HUD Blueprints &amp; Weapon Recoil Guide</h3>
+            <p data-en="Interactive 2-Finger, 3-Finger & 4-Finger Esports HUD layouts plus exact J-curve & micro-drag patterns for M1887, Desert Eagle, Woodpecker, MP40, AK47, and Double AWM in Sinhala & English." data-si="2-Finger, 3-Finger, 4-Finger Claw HUD සැලසුම් සහ M1887, Desert Eagle, Woodpecker, MP40, AK47, Double AWM වලට Red Number වදින drag patterns සිංහලෙන් සහ English වලින්.">
+              Interactive 2-Finger, 3-Finger &amp; 4-Finger Esports HUD layouts plus exact J-curve &amp; micro-drag patterns for M1887, Desert Eagle, Woodpecker, MP40, AK47, and Double AWM in Sinhala &amp; English.
+            </p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="bento-card bento-wide security-highlight reveal" id="security">
+            <div class="card-icon green-bg">🛡️</div>
+            <h3 data-en="World-Class Military Security Vault & 100% Zero-Ban Architecture" data-si="ලෝකේ තියෙන ඉහළම AES-256 Security එක සහ 100% Anti-Ban ආරක්ෂාව">World-Class Military Security Vault &amp; 100% Zero-Ban Architecture</h3>
+            <p data-en="Protected by iPhone Secure Enclave & AndroidKeyStore TEE 256-Bit AES-GCM encryption, Face ID / Fingerprint biometric lock, runtime Mach-O / Frida / Xposed anti-hook scanner, and SHA-256 binary integrity verification. Never touches Free Fire's OBB, memory, or game files — your main Free Fire account is 1000% safe forever." data-si="Apple Secure Enclave සහ Android Hardware Keystore AES-256-GCM encryption, Face ID / Fingerprint App Lock, Anti-Frida/Xposed Hook Scanner සහ SHA-256 Binary Seal දාලා තියෙනවා. Free Fire game files හෝ memory කිසිම විදිහකින් වෙනස් කරන්නේ නැති නිසා ඔයාගේ Main Account එක 1000% ආරක්ෂිතයි!">
+              Protected by iPhone Secure Enclave &amp; AndroidKeyStore TEE 256-Bit AES-GCM encryption, Face ID / Fingerprint biometric lock, runtime Mach-O / Frida / Xposed anti-hook scanner, and SHA-256 binary integrity verification. Never touches Free Fire's OBB, memory, or game files — your main Free Fire account is 1000% safe forever.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag green">AES-256-GCM Keychain/Keystore</span>
+              <span class="mini-tag green">Face ID &amp; Fingerprint Lock</span>
+              <span class="mini-tag green">Anti-Frida / Anti-Hook</span>
+              <span class="mini-tag green">0% Account Ban Risk</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIVE WEB SENSI FORMULA PREVIEW ================= -->
+    <section class="section alt-bg" id="sensi-lab">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-en="INTERACTIVE FORMULA f(x) PREVIEW" data-si="ONLINE SENSITIVITY PREVIEW LAB">INTERACTIVE FORMULA f(x) PREVIEW</span>
+          <h2 data-en="Test the PASIYA SENSI Ballistic Engine Right Now" data-si="ඔයාගේ Phone එකට ගැලපෙන Sensitivity එක දැන්ම බලන්න">Test the PASIYA SENSI Ballistic Engine Right Now</h2>
+          <p data-en="Preview baseline hardware settings below — then install the Native iOS/Android app to unlock Live 120Hz Thumb Velocity Calibration & Kernel Boost!" data-si="මෙතනින් මූලික ගණන් බලාගන්න — ඊට පස්සේ ඔයාගේ ඇඟිල්ලේ speed එක live මැනලා හරියටම calibrate කරගන්න Native App එක install කරගන්න!">
+            Preview baseline hardware settings below — then install the Native iOS/Android app to unlock Live 120Hz Thumb Velocity Calibration &amp; Kernel Boost!
+          </p>
+        </div>
+
+        <div class="sensi-calc-box reveal">
+          <div class="calc-controls">
+            <div class="control-group">
+              <label data-en="1. Select Your Device Tier" data-si="1. ඔයාගේ Phone වර්ගය තෝරන්න">1. Select Your Device Tier</label>
+              <select id="calcDeviceSelect">
+                <option value="ios_pro">iPhone 13/14/15/16 Pro &amp; Max (120Hz ProMotion)</option>
+                <option value="ios_std">iPhone 8 / X / XR / 11 / 12 / 13 / 14 / 15 (60Hz)</option>
+                <option value="and_120">Android Flagship / Gaming (90Hz – 144Hz • POCO/ROG/Samsung S)</option>
+                <option value="and_low" selected>Android Mid / Low-End (60Hz–90Hz • Galaxy A / Redmi / Vivo / OPPO)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label data-en="2. Playstyle Formula" data-si="2. ගහන Playstyle එක">2. Playstyle Formula</label>
+              <div class="pill-selector" id="calcStyleGroup">
+                <button type="button" class="style-pill active" data-style="onetap">🎯 One-Tap God</button>
+                <button type="button" class="style-pill" data-style="smg">⚡ SMG Rush</button>
+                <button type="button" class="style-pill" data-style="balanced">👑 Tournament</button>
+                <button type="button" class="style-pill" data-style="sniper">🔭 AWM Fast</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label data-en="3. Free Fire Sensitivity Scale" data-si="3. Sensitivity Scale එක">3. Free Fire Sensitivity Scale</label>
+              <div class="pill-selector" id="calcScaleGroup">
+                <button type="button" class="scale-pill active" data-scale="200">0 – 200 (Latest OB)</button>
+                <button type="button" class="scale-pill" data-scale="100">0 – 100 (Classic)</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="copyWebSensiBtn" data-en="📋 Copy Preview Settings" data-si="📋 මේ Settings ටික Copy කරගන්න">📋 Copy Preview Settings</button>
+          </div>
+
+          <div class="calc-results">
+            <div class="res-grid">
+              <div class="res-card"><span>GENERAL</span><strong id="outGen">195</strong><div class="res-bar"><i id="barGen"></i></div></div>
+              <div class="res-card"><span>RED DOT</span><strong id="outRed">189</strong><div class="res-bar"><i id="barRed"></i></div></div>
+              <div class="res-card"><span>2X SCOPE</span><strong id="out2x">179</strong><div class="res-bar"><i id="bar2x"></i></div></div>
+              <div class="res-card"><span>4X SCOPE</span><strong id="out4x">165</strong><div class="res-bar"><i id="bar4x"></i></div></div>
+              <div class="res-card"><span>SNIPER / AWM</span><strong id="outAwm">120</strong><div class="res-bar"><i id="barAwm"></i></div></div>
+              <div class="res-card"><span>FREE LOOK</span><strong id="outFree">172</strong><div class="res-bar"><i id="barFree"></i></div></div>
+              <div class="res-card accent-gold"><span>FIRE BUTTON</span><strong id="outFire">47%</strong><small>Optimal Drag Arc</small></div>
+              <div class="res-card accent-cyan"><span id="outDpiLabel">SAFE PRO DPI</span><strong id="outDpi">442 dp</strong><small id="outDpiSub">Zero Crash Guard</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARISON TABLE ================= -->
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-en="WHY PRO PLAYERS TRUST PASIYA SENSI" data-si="ඇයි PASIYA SENSI අනිත් ඒවට වඩා සුපිරි?">WHY PRO PLAYERS TRUST PASIYA SENSI</span>
+          <h2 data-en="100% Real Optimization vs. Fake Boosters & Ban-Risk Cheats" data-si="බොරු Booster Apps සහ Account Ban වෙන Cheats එක්ක වෙනස">100% Real Optimization vs. Fake Boosters &amp; Ban-Risk Cheats</h2>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th data-en="Capability" data-si="පහසුකම">Capability</th>
+                <th class="highlight-col">🔥 PASIYA SENSI PRO</th>
+                <th data-en="Generic Fake Boosters" data-si="සාමාන්‍ය Fake Apps">Generic Fake Boosters</th>
+                <th data-en="Mod Menus / Injectors" data-si="Mod / File Injectors">Mod Menus / Injectors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="Free Fire Main Account Safety" data-si="Main Account ආරක්ෂාව">Free Fire Main Account Safety</td>
+                <td class="highlight-col text-green">✅ 100% Safe (0% Ban)</td>
+                <td>⚠️ Adware / Spyware</td>
+                <td class="text-crimson">❌ Instant Permanent Ban</td>
+              </tr>
+              <tr>
+                <td data-en="Live 120Hz Thumb Velocity Calibration" data-si="Live ඇඟිල්ලේ Speed මැනීම">Live 120Hz Thumb Velocity Calibration</td>
+                <td class="highlight-col text-green">✅ Microsecond Physics</td>
+                <td>❌ Random Numbers</td>
+                <td>❌ None</td>
+              </tr>
+              <tr>
+                <td data-en="Thermal Overheat & Bitrate Drop Fix" data-si="රත්වීම සහ Bitrate Drop Fix">Thermal Overheat &amp; Bitrate Drop Fix</td>
+                <td class="highlight-col text-green">✅ Real °C + 1.1.1.1 DoH DNS</td>
+                <td>❌ Fake Cooling Animation</td>
+                <td>❌ Causes Extra Heat</td>
+              </tr>
+              <tr>
+                <td data-en="Safe Screen-Guard DPI & iOS Gliding Speed" data-si="Safe DPI සහ iOS Touch Speed">Safe Screen-Guard DPI &amp; iOS Gliding Speed</td>
+                <td class="highlight-col text-green">✅ Hardware Calculated</td>
+                <td>❌ Unsafe Values</td>
+                <td>❌ None</td>
+              </tr>
+              <tr>
+                <td data-en="AES-256 Biometric Vault & Sinhala UI" data-si="AES-256 Security සහ සිංහල UI">AES-256 Biometric Vault &amp; Sinhala UI</td>
+                <td class="highlight-col text-green">✅ Built-In Native</td>
+                <td>❌ No Encryption</td>
+                <td>❌ Steals Logins</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOWNLOAD HUB & INSTALL GUIDE ================= -->
+    <section class="section alt-bg" id="download">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-en="DIRECT OFFICIAL DOWNLOADS • FREE FOREVER" data-si="100% නොමිලේ • OFFICIAL NATIVE FILES">DIRECT OFFICIAL DOWNLOADS • FREE FOREVER</span>
+          <h2 data-en="Download PASIYA SENSI PRO for Your Phone" data-si="දැන්ම ඔයාගේ Android හෝ iPhone එකට Download කරගන්න">Download PASIYA SENSI PRO for Your Phone</h2>
+          <p data-en="Tap the download button on your phone or scan the QR code with your phone camera." data-si="Phone එකෙන් නම් කෙලින්ම Button එක ඔබන්න, PC එකකින් බලනවා නම් Phone Camera එකෙන් QR Code එක scan කරන්න.">
+            Tap the download button on your phone or scan the QR code with your phone camera.
+          </p>
+        </div>
+
+        <div class="download-cards-grid">
+          <!-- ANDROID DOWNLOAD CARD -->
+          <div class="dl-card android-card reveal">
+            <div class="dl-card-top">
+              <div>
+                <span class="platform-badge green-badge">ANDROID 7.0 – 15+</span>
+                <h3>PASIYA SENSI PRO <span class="gold-txt">.APK</span></h3>
+                <p data-en="V1/V2/V3 Signed Release • Samsung, Xiaomi, Redmi, POCO, Vivo, OPPO, Realme, ROG" data-si="Signed Release APK • ඕනම Android Phone එකකට කෙලින්ම 1-Tap Install වෙනවා!">V1/V2/V3 Signed Release • Samsung, Xiaomi, Redmi, POCO, Vivo, OPPO, Realme, ROG</p>
+              </div>
+              <div class="qr-box">
+                <canvas id="qrAndroidCanvas" width="108" height="108"></canvas>
+                <small>Scan for APK</small>
+              </div>
+            </div>
+
+            <div class="dl-specs">
+              <span>📦 Size: 11.5 MB</span>
+              <span>🛡️ AES-256 + Biometric</span>
+              <span>✅ v2.5.0 Verified</span>
+            </div>
+
+            <a href="https://github.com/pasalindumethsara5-hash/pasiya-sensi-android-builder/releases/latest/download/PasiyaSensi.apk" class="btn btn-android btn-full" data-en="⬇️ Download PasiyaSensi.apk (Direct)" data-si="⬇️ PasiyaSensi.apk Download කරන්න">⬇️ Download PasiyaSensi.apk (Direct)</a>
+            <a href="https://github.com/pasalindumethsara5-hash/pasiya-sensi-android-builder/releases" target="_blank" rel="noopener" class="mirror-link" data-en="View GitHub Release Mirror →" data-si="GitHub Release පිටුව බලන්න →">View GitHub Release Mirror →</a>
+          </div>
+
+          <!-- IOS DOWNLOAD CARD -->
+          <div class="dl-card ios-card reveal">
+            <div class="dl-card-top">
+              <div>
+                <span class="platform-badge crimson-badge">iOS 15.0 – iOS 18+</span>
+                <h3>PASIYA SENSI PRO <span class="crimson-txt">.IPA</span></h3>
+                <p data-en="Pure Swift/SwiftUI ARM64 Native • iPhone 7/8/X/11/12/13/14/15/16 Pro Max" data-si="100% Native iPhone App • Sideloadly / AltStore / ESign / Scarlet / TrollStore සඳහා">Pure Swift/SwiftUI ARM64 Native • iPhone 7/8/X/11/12/13/14/15/16 Pro Max</p>
+              </div>
+              <div class="qr-box">
+                <canvas id="qrIosCanvas" width="108" height="108"></canvas>
+                <small>Scan for IPA</small>
+              </div>
+            </div>
+
+            <div class="dl-specs">
+              <span>📦 Size: 4.6 MB</span>
+              <span>🛡️ Face ID + Keychain</span>
+              <span>✅ ARM64 Native</span>
+            </div>
+
+            <a href="https://github.com/pasalindumethsara5-hash/pasiya-sensi-ios-builder/releases/latest/download/PasiyaSensi.ipa" class="btn btn-primary btn-full" data-en="⬇️ Download PasiyaSensi.ipa (Direct)" data-si="⬇️ PasiyaSensi.ipa Download කරන්න">⬇️ Download PasiyaSensi.ipa (Direct)</a>
+            <a href="https://github.com/pasalindumethsara5-hash/pasiya-sensi-ios-builder/releases" target="_blank" rel="noopener" class="mirror-link" data-en="View GitHub Release Mirror →" data-si="GitHub Release පිටුව බලන්න →">View GitHub Release Mirror →</a>
+          </div>
+        </div>
+
+        <!-- STEP BY STEP INSTALLATION TABS -->
+        <div class="install-guide-wrap reveal" id="install-guide">
+          <div class="guide-tabs">
+            <button type="button" class="guide-tab active" data-guide="android" data-en="🤖 How to Install on Android (.APK)" data-si="🤖 Android එකට Install කරන විදිහ (.APK)">🤖 How to Install on Android (.APK)</button>
+            <button type="button" class="guide-tab" data-guide="ios" data-en="🍎 How to Install on iPhone (.IPA)" data-si="🍎 iPhone එකට Install කරන විදිහ (.IPA)">🍎 How to Install on iPhone (.IPA)</button>
+          </div>
+
+          <div class="guide-Steps active" id="guideAndroid">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <h4 data-en="Download PasiyaSensi.apk" data-si="PasiyaSensi.apk එක Download කරගන්න">Download PasiyaSensi.apk</h4>
+                <p data-en="Tap the green Android Download button above to save PasiyaSensi.apk directly to your phone." data-si="උඩ තියෙන කොළ පාට Download PasiyaSensi.apk button එක ඔබලා file එක phone එකට බාගන්න.">Tap the green Android Download button above to save PasiyaSensi.apk directly to your phone.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <h4 data-en="Tap Open & Allow Install" data-si="Open කරලා Install ඔබන්න">Tap Open &amp; Allow Install</h4>
+                <p data-en="Open the downloaded APK. If Google Play Protect shows 'Unknown developer', tap 'More details' ▸ 'Install anyway' (100% clean signed build)." data-si="Download වුණ APK එක ඔබලා Install දෙන්න. Play Protect එකෙන් ඇහුවොත් 'More details ▸ Install anyway' ඔබන්න.">Open the downloaded APK. If Google Play Protect shows 'Unknown developer', tap 'More details' ▸ 'Install anyway' (100% clean signed build).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <h4 data-en="Calibrate Thumb AI, Set Safe DPI & Boost!" data-si="AIM PAD එකෙන් Calibrate කරලා Boost කරන්න!">Calibrate Thumb AI, Set Safe DPI &amp; Boost!</h4>
+                <p data-en="Swipe 3–5 times in AIM PAD, apply your Safe Pro DPI + Private DNS (1dot1dot1dot1.cloudflare-dns.com), tap BOOST NOW, and launch Free Fire!" data-si="AIM PAD එකේ 3–5 පාරක් swipe කරලා, SENSI tab එකේ Safe Pro DPI එකත් දාගෙන, BOOST NOW ඔබලා කෙලින්ම Free Fire යන්න!">Swipe 3–5 times in AIM PAD, apply your Safe Pro DPI + Private DNS (1dot1dot1dot1.cloudflare-dns.com), tap BOOST NOW, and launch Free Fire!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-Steps" id="guideIos">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <h4 data-en="Download PasiyaSensi.ipa" data-si="PasiyaSensi.ipa File එක ගන්න">Download PasiyaSensi.ipa</h4>
+                <p data-en="Download PasiyaSensi.ipa to your PC (for Sideloadly / AltStore) or directly to your iPhone Files app (for ESign / Scarlet / Feather / TrollStore)." data-si="Sideloadly / AltStore වලට PC එකටත්, ESign / Scarlet / Feather / TrollStore වලට කෙලින්ම iPhone Files app එකටත් PasiyaSensi.ipa ගන්න.">Download PasiyaSensi.ipa to your PC (for Sideloadly / AltStore) or directly to your iPhone Files app (for ESign / Scarlet / Feather / TrollStore).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <h4 data-en="Sideload & Trust Developer Profile" data-si="Install කරලා Profile එක Trust කරන්න">Sideload &amp; Trust Developer Profile</h4>
+                <p data-en="Install with Sideloadly/ESign, then open iOS Settings ▸ General ▸ VPN & Device Management ▸ Trust your profile (enable Developer Mode on iOS 16+)." data-si="Install වුණාට පස්සේ iPhone Settings ▸ General ▸ VPN & Device Management ගිහින් Trust කරන්න (iOS 16+ නම් Developer Mode ON කරන්න).">Install with Sideloadly/ESign, then open iOS Settings ▸ General ▸ VPN &amp; Device Management ▸ Trust your profile (enable Developer Mode on iOS 16+).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <h4 data-en="Enable iOS Gliding Speed & 1.1.1.1 Gaming DNS" data-si="iOS Touch Boost සහ Gaming DNS දාගන්න">Enable iOS Gliding Speed &amp; 1.1.1.1 Gaming DNS</h4>
+                <p data-en="Calibrate in AIM PAD, enable Touch Accommodations (0.10s) + Gliding Cursor Refined, install the 1.1.1.1 DNS profile in BOOST tab, and dominate!" data-si="AIM PAD එකෙන් calibrate කරලා, SENSI tab එකේ පෙන්නන iOS Secret Touch Settings දෙකත් ON කරගෙන, BOOST කරලා ගේමට බහින්න!">Calibrate in AIM PAD, enable Touch Accommodations (0.10s) + Gliding Cursor Refined, install the 1.1.1.1 DNS profile in BOOST tab, and dominate!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ SECTION ================= -->
+    <section class="section" id="faq">
+      <div class="container narrow-container">
+        <div class="section-header reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 data-en="Frequently Asked Questions" data-si="නිතර අහන ප්‍රශ්න (FAQ)">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary data-en="Is PASIYA SENSI PRO 100% safe for my main Free Fire account?" data-si="මේකෙන් මගේ Free Fire Main Account එකට Ban එකක් වදියිද?">Is PASIYA SENSI PRO 100% safe for my main Free Fire account?</summary>
+            <p data-en="Yes — 1000% safe! Unlike hacks or injectors, PASIYA SENSI never modifies Free Fire's OBB, APK/IPA binary, or memory. It uses official Apple & Android system APIs, OS-level touch accessibility calibration, RAM cleansing, and Cloudflare 1.1.1.1 Encrypted DNS." data-si="1000% ආරක්ෂිතයි! මේක කිසිම විදිහකින් Free Fire game files, OBB හෝ memory වෙනස් කරන hack එකක් නෙවෙයි. Official iPhone සහ Android OS APIs වලින් phone එකේ Touch speed, RAM, Thermal heat සහ Gaming DNS optimize කරන නිසා 0% Ban Risk!">Yes — 1000% safe! Unlike hacks or injectors, PASIYA SENSI never modifies Free Fire's OBB, APK/IPA binary, or memory. It uses official Apple &amp; Android system APIs, OS-level touch accessibility calibration, RAM cleansing, and Cloudflare 1.1.1.1 Encrypted DNS.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-en="How does it fix lag & bitrate drops when my phone gets hot?" data-si="Phone එක රත් වෙද්දි Lag වෙන එකයි Bitrate අඩු වෙන එකයි මේකෙන් හැදෙන්නේ කොහොමද?">How does it fix lag &amp; bitrate drops when my phone gets hot?</summary>
+            <p data-en="When your phone exceeds ~40°C, iOS and Android throttle GPU clock speeds and drop Wi-Fi/5G modem TX power (causing ping spikes and stream/game bitrate drops). PASIYA SENSI purges background RAM pressure, locks the 62% OLED thermal sweet-spot (-35% display heat), and routes traffic via encrypted 1.1.1.1 DoH/DoT DNS." data-si="Phone එක 40°C වඩා රත් වුණාම OS එකෙන් CPU/GPU වේගය සහ Wi-Fi/Data modem power එක අඩු කරනවා (එතකොටයි bitrate සහ FPS බහින්නේ). PASIYA SENSI වලින් background RAM clean කරලා, 62% Thermal Brightness සහ 1.1.1.1 Encrypted Gaming DNS හරහා ඒක සම්පූර්ණයෙන්ම පාලනය කරනවා.">When your phone exceeds ~40°C, iOS and Android throttle GPU clock speeds and drop Wi-Fi/5G modem TX power (causing ping spikes and stream/game bitrate drops). PASIYA SENSI purges background RAM pressure, locks the 62% OLED thermal sweet-spot (-35% display heat), and routes traffic via encrypted 1.1.1.1 DoH/DoT DNS.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-en="Does it work on low-end 2GB / 3GB / 4GB RAM phones too?" data-si="2GB / 3GB / 4GB RAM තියෙන Low-End Phones වලටත් වැඩද?">Does it work on low-end 2GB / 3GB / 4GB RAM phones too?</summary>
+            <p data-en="Yes! Our engine automatically detects low-RAM devices (iPhone 7/8/X & budget Android phones), applies extra angular touch compensation for 60Hz panels, safely caps Android Smallest-Width DPI so SystemUI never crashes, and frees maximum RAM before launching Free Fire." data-si="ඔව්! Low-end iPhone (7/8/X) සහ 2GB/3GB/4GB Android phones auto හඳුනාගෙන 60Hz screen වලට වැඩිපුර sensitivity boost එකක් දීලා උපරිම RAM ප්‍රමාණයක් නිදහස් කරලා දෙනවා.">Yes! Our engine automatically detects low-RAM devices (iPhone 7/8/X &amp; budget Android phones), applies extra angular touch compensation for 60Hz panels, safely caps Android Smallest-Width DPI so SystemUI never crashes, and frees maximum RAM before launching Free Fire.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="PASIYA SENSI" />
+        <div>
+          <strong>PASIYA SENSI PRO</strong>
+          <p data-en="Built for Elite Free Fire & Free Fire MAX Players • Native iOS (.IPA) & Android (.APK)" data-si="Free Fire සහ Free Fire MAX ක්‍රීඩකයන් වෙනුවෙන්ම නිර්මාණය කළ Native iOS (.IPA) සහ Android (.APK) App එක.">Built for Elite Free Fire &amp; Free Fire MAX Players • Native iOS (.IPA) &amp; Android (.APK)</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#download">Android APK</a>
+        <a href="#download">iPhone IPA</a>
+        <a href="#sensi-lab">Sensi Lab</a>
+        <a href="#security">Zero-Ban Shield</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 PASIYA SENSI PRO. All Rights Reserved. Not affiliated with Garena International.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
